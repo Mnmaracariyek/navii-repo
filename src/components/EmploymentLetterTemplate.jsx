@@ -1,168 +1,90 @@
+// language: JSX, file: src/components/EnrollmentCertificateTemplate.jsx
 import React, { forwardRef } from 'react';
 
-const EmploymentLetterTemplate = forwardRef(({ data }, ref) => {
+const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
   return (
-    <div 
-      ref={ref} 
-      style={{
-        width: '595px',  
-        height: '842px', 
-        backgroundColor: '#ffffff',
-        border: '1px solid #ffffff',
-        padding: '0',
-        margin: '0',
-        fontFamily: "Times New Roman, serif",
-        color: '#000000',
-        fontSize: '12px',
-        lineHeight: '1.4',
-        overflow: 'hidden',
-        position: 'relative'
-      }}
-    >
-      <div style={{
-        width: '100%',
-        height: '100%',
-        backgroundColor: '#ffffff',
-        padding: '40px 50px',
+    <div ref={ref} style={{
+        fontFamily: 'Arial, sans-serif',
+        lineHeight: 1.6,
+        padding: '50px',
+        color: '#333',
+        backgroundColor: 'white',
+        width: '800px',
+        minHeight: '1000px',
         boxSizing: 'border-box'
-      }}>
-        {/* Letterhead */}
-        <div style={{ 
-          textAlign: 'center',
-          marginBottom: '25px',
-          paddingBottom: '15px',
-          borderBottom: '1px solid #000000'
-        }}>
-          <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#000000', marginBottom: '5px', textTransform: 'uppercase' }}>
-            {data.universityName}
-          </div>
-          <div style={{ fontSize: '11px', color: '#000000', marginBottom: '3px' }}>
-            Office of Human Resources
-          </div>
-          <div style={{ fontSize: '10px', color: '#000000', marginBottom: '5px' }}>
-            {data.universityAddress}
-          </div>
-          <div style={{ fontSize: '9px', color: '#000000' }}>
-            Tel: (555) 123-4500 | Email: hr@{data.universityName?.toLowerCase().replace(/\s+/g, '')}.edu
-          </div>
+    }}>
+        {/* Header */}
+        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '40px', borderBottom: '2px solid #333', paddingBottom: '20px' }}>
+            {data.universityLogo ? (
+                <img src={data.universityLogo} alt="Logo" style={{
+                    width: '70px', height: '70px', marginRight: '20px',
+                    objectFit: 'contain', display: 'block'
+                }} />
+            ) : (
+                <div style={{
+                    width: '70px', height: '70px', marginRight: '20px',
+                    backgroundColor: '#333', borderRadius: '5px',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    color: 'white', fontWeight: 'bold'
+                }}>
+                    LOGO
+                </div>
+            )}
+            <div>
+                <h1 style={{ fontSize: '24px', fontWeight: 'bold', margin: '0', color: '#333' }}>{data.universityName}</h1>
+                <div style={{ fontSize: '14px', color: '#666' }}>Office of the University Registrar</div>
+                <div style={{ fontSize: '12px', color: '#888' }}>{data.universityAddress || '123 University Blvd, City, State, 12345'}</div>
+            </div>
         </div>
 
-        {/* Date and Reference */}
-        <div style={{ marginBottom: '20px', fontSize: '10px' }}>
-          <div style={{ marginBottom: '5px' }}>
-            <strong>Date:</strong> {new Date().toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric' 
-            })}
-          </div>
-          <div style={{ marginBottom: '5px' }}>
-            <strong>Reference No:</strong> HR-{new Date().getFullYear()}-{Math.floor(Math.random() * 10000)}
-          </div>
-          <div style={{ marginBottom: '5px' }}>
-            <strong>Employee ID:</strong> {data.employeeID}
-          </div>
+        <div style={{ textAlign: 'center', margin: '50px 0' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: 'bold', textTransform: 'uppercase', textDecoration: 'underline', letterSpacing: '1px' }}>
+                Certificate of Enrollment
+            </h2>
         </div>
 
-        {/* Salutation */}
-        <div style={{ marginBottom: '15px', fontSize: '12px' }}>
-          To Whom It May Concern:
-        </div>
-
-        {/* Subject Line */}
-        <div style={{ marginBottom: '15px', textAlign: 'center' }}>
-          <div style={{ fontSize: '14px', fontWeight: 'bold', textDecoration: 'underline' }}>
-            EMPLOYMENT VERIFICATION
-          </div>
+        <div style={{ fontSize: '14px', textAlign: 'right', marginBottom: '40px' }}>
+            <strong>Date Issued:</strong> {data.issueDate}
         </div>
 
         {/* Body */}
-        <div style={{ marginBottom: '15px', fontSize: '11px' }}>
-          This is to certify that <strong>{data.teacherFullName}</strong> is currently employed as a 
-          full-time faculty member at {data.universityName}.
-        </div>
+        <div style={{ fontSize: '16px', lineHeight: '2', textAlign: 'justify', marginBottom: '60px' }}>
+            <p style={{ marginBottom: '30px' }}>To Whom It May Concern:</p>
 
-        {/* Employment Details */}
-        <div style={{ marginBottom: '15px' }}>
-          <div style={{ fontSize: '11px', fontWeight: 'bold', marginBottom: '8px', textAlign: 'center' }}>
-            EMPLOYMENT DETAILS
-          </div>
-          <div style={{ border: '1px solid #000000', fontSize: '10px' }}>
-            <div style={{ padding: '4px', borderBottom: '1px solid #000000' }}>
-              <strong>Full Name:</strong> {data.teacherFullName}
-            </div>
-            <div style={{ padding: '4px', borderBottom: '1px solid #000000' }}>
-              <strong>Employee ID:</strong> {data.employeeID}
-            </div>
-            <div style={{ padding: '4px', borderBottom: '1px solid #000000' }}>
-              <strong>Position:</strong> {data.position}
-            </div>
-            <div style={{ padding: '4px', borderBottom: '1px solid #000000' }}>
-              <strong>Department:</strong> {data.department}
-            </div>
-            <div style={{ padding: '4px', borderBottom: '1px solid #000000' }}>
-              <strong>College:</strong> {data.college}
-            </div>
-            <div style={{ padding: '4px', borderBottom: '1px solid #000000' }}>
-              <strong>Employment Status:</strong> Full-time Faculty Member
-            </div>
-            <div style={{ padding: '4px' }}>
-              <strong>Date of Appointment:</strong> {data.hireDate}
-            </div>
-          </div>
-        </div>
+            <p>
+                This letter is to certify that <strong>{data.studentName}</strong> (Student ID: <strong>{data.studentID}</strong>)
+                is currently enrolled as a full-time student at {data.universityName}.
+            </p>
 
-        <div style={{ marginBottom: '10px', fontSize: '11px' }}>
-          <strong>Employment Status:</strong> {data.teacherFullName} maintains active employment status 
-          and is in good standing with no disciplinary actions on record.
-        </div>
+            <p>
+                The student is pursuing a <strong>{data.program}</strong> in <strong>{data.major}</strong> within the {data.college}.
+                The student is currently registered for the <strong>{data.term}</strong> academic term.
+            </p>
 
-        <div style={{ marginBottom: '15px', fontSize: '11px' }}>
-          This verification is issued for official purposes at the employee's request. 
-          For additional verification, contact HR at (555) 123-4500.
-        </div>
+            <p>
+                <strong>Anticipated Graduation Date:</strong> {data.graduationDate}<br/>
+                <strong>Academic Standing:</strong> Good Standing
+            </p>
 
-        {/* Closing */}
-        <div style={{ marginBottom: '20px', fontSize: '11px' }}>
-          <div>Respectfully yours,</div>
-        </div>
-
-        {/* Signature */}
-        <div style={{ marginBottom: '25px' }}>
-          <div style={{ 
-            borderBottom: '1px solid #000000', 
-            width: '150px', 
-            marginBottom: '6px',
-            height: '25px'
-          }} />
-          <div style={{ fontSize: '11px', fontWeight: 'bold' }}>
-            {data.officials?.hr}
-          </div>
-          <div style={{ fontSize: '10px', marginBottom: '2px' }}>
-            Director, Human Resources
-          </div>
-          <div style={{ fontSize: '10px' }}>
-            {data.universityName}
-          </div>
+            <p style={{ marginTop: '30px' }}>
+                This certificate is issued upon the request of the student for whatever legal purpose it may serve.
+            </p>
         </div>
 
         {/* Footer */}
-        <div style={{ 
-          borderTop: '1px solid #000000',
-          paddingTop: '8px',
-          fontSize: '8px',
-          textAlign: 'center'
-        }}>
-          <div style={{ marginBottom: '2px', fontWeight: 'bold' }}>
-            EMPLOYMENT VERIFICATION
-          </div>
-          <div>
-            This verification is issued for official purposes. Contact HR: (555) 123-4500 | Ref: {data.employeeID}
-          </div>
+        <div style={{ marginTop: '80px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+                <div style={{ borderBottom: '1px solid #333', width: '250px', marginBottom: '10px' }}></div>
+                <div style={{ fontWeight: 'bold' }}>{data.officials ? data.officials.registrar : 'Registrar Name'}</div>
+                <div style={{ fontSize: '14px', color: '#666' }}>University Registrar</div>
+            </div>
+
+            <div style={{ textAlign: 'right', fontSize: '12px', color: '#888', maxWidth: '200px' }}>
+                <em>This document is electronically generated and valid without a physical signature if verified online.</em>
+            </div>
         </div>
-      </div>
     </div>
   );
 });
 
-export default EmploymentLetterTemplate;
+export default EnrollmentCertificateTemplate;
