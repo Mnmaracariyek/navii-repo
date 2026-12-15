@@ -1,11 +1,12 @@
+// language: JSX, file: src/components/AdmissionLetterTemplate.jsx
 import React, { forwardRef } from 'react';
 
 const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
   return (
-    <div ref={ref} style={{ 
-        fontFamily: "'Times New Roman', Times, serif", 
-        lineHeight: 1.8, 
-        padding: '50px', 
+    <div ref={ref} style={{
+        fontFamily: "'Times New Roman', Times, serif",
+        lineHeight: 1.8,
+        padding: '50px',
         color: '#333',
         backgroundColor: 'white',
         width: '800px',
@@ -15,14 +16,14 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
             {data.universityLogo ? (
-                <img src={data.universityLogo} alt="Logo" style={{ 
-                    width: '80px', height: '80px', margin: '0 auto 15px', 
-                    objectFit: 'contain', display: 'block' 
+                <img src={data.universityLogo} alt="Logo" style={{
+                    width: '80px', height: '80px', margin: '0 auto 15px',
+                    objectFit: 'contain', display: 'block'
                 }} />
             ) : (
-                <div style={{ 
-                    width: '80px', height: '80px', margin: '0 auto 15px', 
-                    backgroundColor: '#1a365d', borderRadius: '50%', 
+                <div style={{
+                    width: '80px', height: '80px', margin: '0 auto 15px',
+                    backgroundColor: '#1a365d', borderRadius: '50%',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     color: 'white', fontWeight: 'bold', fontSize: '14px', lineHeight: 1.2
                 }}>
@@ -48,10 +49,10 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
                 <strong>Dear {data.studentName},</strong>
             </p>
             <p style={{ marginBottom: '20px', textIndent: '2em' }}>
-                We are pleased to inform you that you have been admitted to <strong>{data.universityName}</strong> for the <strong>{data.term}</strong> semester.
+                We are pleased to inform you that you have been admitted to <strong>{data.universityName}</strong> for the <strong>{data.admissionTerm}</strong> semester.
                 The Admissions Committee was impressed by your academic achievements and believes you will make a significant contribution to our university community.
             </p>
-            
+
             <div style={{ backgroundColor: '#f8f9fa', padding: '25px', margin: '30px 0', borderLeft: '4px solid #1a365d' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                     <tbody>
@@ -80,7 +81,7 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
             </div>
 
             <p style={{ marginBottom: '20px', textIndent: '2em' }}>
-                Your program is expected to commence in <strong>August 2024</strong>. Please report to the International Student Office upon arrival to finalize your registration.
+                Your program is expected to commence in <strong>{data.admissionStart}</strong>. Please report to the International Student Office upon arrival to finalize your registration.
                 This offer is contingent upon the verification of your final official transcripts and other required documents.
             </p>
             <p style={{ marginBottom: '20px' }}>
@@ -97,12 +98,12 @@ const AdmissionLetterTemplate = forwardRef(({ data }, ref) => {
                 <div style={{ fontWeight: 'bold' }}>{data.officials ? data.officials.dean : 'Dean Name'}</div>
                 <div style={{ fontSize: '14px', color: '#666' }}>Dean of Admissions</div>
             </div>
-            
-            <div style={{ 
-                width: '120px', height: '120px', 
-                border: '4px solid #bf2d2d', borderRadius: '50%', 
+
+            <div style={{
+                width: '120px', height: '120px',
+                border: '4px solid #bf2d2d', borderRadius: '50%',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: '#bf2d2d', fontWeight: 'bold', fontSize: '14px', 
+                color: '#bf2d2d', fontWeight: 'bold', fontSize: '14px',
                 transform: 'rotate(-15deg)', opacity: 0.8, textAlign: 'center'
             }}>
                 OFFICIAL<br/>SEAL
