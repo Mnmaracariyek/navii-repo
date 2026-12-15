@@ -114,13 +114,34 @@ export const generateRandomData = () => {
 
   const graduationDate = `May ${admissionTermInfo.year + 4}`;
 
-  // Statement date sits inside the current term instead of floating relative to today.
-  const statementMonth =
-    currentTermInfo.season === 'Fall' ? 7 : currentTermInfo.season === 'Spring' ? 0 : 4;
-  const statementDate = new Date(currentTermInfo.year, statementMonth, 20);
+  const termStartMonth =
+    currentTermInfo.season === 'Fall'
+      ? 7
+      : currentTermInfo.season === 'Spring'
+        ? 0
+        : 4;
+
+  const termStartDay =
+    currentTermInfo.season === 'Fall'
+      ? 20
+      : currentTermInfo.season === 'Spring'
+        ? 10
+        : 20;
+
+  const termStartDate = new Date(
+    currentTermInfo.year,
+    termStartMonth,
+    termStartDay
+  );
+
+  const statementDate = new Date(termStartDate);
+  statementDate.setDate(statementDate.getDate() - 10);
+
   const dueDate = new Date(statementDate);
   dueDate.setDate(dueDate.getDate() + 30);
-  const issueDate = new Date();
+
+  const issueDate = new Date(statementDate);
+  issueDate.setDate(issueDate.getDate() + 1);
 
   const firstName = faker.person.firstName();
   const lastName = faker.person.lastName();
@@ -136,16 +157,28 @@ export const generateRandomData = () => {
   ];
   const selectedMajor = faker.helpers.arrayElement(majors);
 
-  const generateCourses = (majorPrefix, term) => {
-    const numMajor = faker.number.int({ min: 2, max: 3 });
-    const numCommon = 5 - numMajor;
-    const myMajorCourses = faker.helpers.arrayElements(majorCoursesPool[majorPrefix], numMajor);
-    const myCommonCourses = faker.helpers.arrayElements(commonCourses, numCommon);
+  const generateCourses = (majorPrefix, term, usedCodes = new Set()) => {
+    const majorPool = (majorCoursesPool[majorPrefix] || []).filter(
+      (c) => !usedCodes.has(c.code)
+    );
+    const commonPool = commonCourses.filter((c) => !usedCodes.has(c.code));
+
+    const numMajor = Math.min(
+      faker.number.int({ min: 2, max: 3 }),
+      majorPool.length
+    );
+    const numCommon = Math.min(5 - numMajor, commonPool.length);
+
+    const myMajorCourses = faker.helpers.arrayElements(majorPool, numMajor);
+    const myCommonCourses = faker.helpers.arrayElements(commonPool, numCommon);
     const combined = [...myMajorCourses, ...myCommonCourses];
+
+    combined.forEach((c) => usedCodes.add(c.code));
 
     return combined.map((c) => {
       const gradePool = ['A', 'A', 'A', 'A', 'B', 'B'];
       const grade = faker.helpers.arrayElement(gradePool);
+
       let pointsPerHour = 0;
       if (grade === 'A') pointsPerHour = 4;
       else if (grade === 'B') pointsPerHour = 3;
@@ -161,8 +194,19 @@ export const generateRandomData = () => {
     });
   };
 
-  const termCourses = generateCourses(selectedMajor.prefix, completedFirst);
-  const springCourses = generateCourses(selectedMajor.prefix, completedSecond);
+  const usedCourseCodes = new Set();
+
+  const termCourses = generateCourses(
+    selectedMajor.prefix,
+    completedFirst,
+    usedCourseCodes
+  );
+
+  const springCourses = generateCourses(
+    selectedMajor.prefix,
+    completedSecond,
+    usedCourseCodes
+  );
 
   const calculateTermStats = (courses) => {
     const attempted = courses.reduce((acc, c) => acc + parseFloat(c.hours), 0);
