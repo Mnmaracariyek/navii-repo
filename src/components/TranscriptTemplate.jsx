@@ -1,11 +1,15 @@
+// language: JSX, file: src/components/TranscriptTemplate.jsx
 import React, { forwardRef } from 'react';
 
 const TranscriptTemplate = forwardRef(({ data }, ref) => {
+  const firstTerm = data.completedTerms?.first || data.term;
+  const secondTerm = data.completedTerms?.second || '';
+
   return (
-    <div ref={ref} style={{ 
-        fontFamily: "'Times New Roman', Times, serif", 
-        lineHeight: 1.6, 
-        padding: '40px', 
+    <div ref={ref} style={{
+        fontFamily: "'Times New Roman', Times, serif",
+        lineHeight: 1.6,
+        padding: '40px',
         color: '#333',
         backgroundColor: 'white',
         width: '800px',
@@ -43,8 +47,8 @@ const TranscriptTemplate = forwardRef(({ data }, ref) => {
             </table>
         </div>
 
-            <div>
-            <div style={{ backgroundColor: '#e0e0e0', fontWeight: 'bold', padding: '10px', marginTop: '20px' }}>{data.term}</div>
+        <div>
+            <div style={{ backgroundColor: '#e0e0e0', fontWeight: 'bold', padding: '10px', marginTop: '20px' }}>{firstTerm}</div>
             <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px' }}>
                 <thead>
                     <tr>
@@ -84,7 +88,7 @@ const TranscriptTemplate = forwardRef(({ data }, ref) => {
             </table>
             )}
 
-            <div style={{ backgroundColor: '#e0e0e0', fontWeight: 'bold', padding: '10px', marginTop: '20px' }}>Spring 2025</div>
+            <div style={{ backgroundColor: '#e0e0e0', fontWeight: 'bold', padding: '10px', marginTop: '20px' }}>{secondTerm}</div>
             <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px' }}>
                 <thead>
                     <tr>
@@ -95,7 +99,7 @@ const TranscriptTemplate = forwardRef(({ data }, ref) => {
                         <th style={{ border: '1px solid #ddd', padding: '8px', textAlign: 'left', backgroundColor: '#f2f2f2' }}>Quality Pts</th>
                     </tr>
                 </thead>
-                 <tbody>
+                <tbody>
                     {data.courses && data.courses.next ? data.courses.next.map((course, idx) => (
                         <tr key={idx}>
                             <td style={{ border: '1px solid #ddd', padding: '8px' }}>{course.code}</td>
@@ -123,23 +127,23 @@ const TranscriptTemplate = forwardRef(({ data }, ref) => {
                 </tbody>
             </table>
             )}
-            
+
             <div style={{ marginTop: '25px', borderTop: '2px solid #333', paddingTop: '10px' }}>
                 {data.stats && data.stats.cumulative && (
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                     <tbody>
-                     <tr>
-                        <td style={{ padding: '2px 8px' }}><strong>Cumulative Totals:</strong></td>
-                        <td style={{ padding: '2px 8px' }}>Attempted: {data.stats.cumulative.attempted}</td>
-                        <td style={{ padding: '2px 8px' }}>Earned: {data.stats.cumulative.earned}</td>
-                        <td style={{ padding: '2px 8px' }}>GPA Hours: {data.stats.cumulative.attempted}</td>
-                        <td style={{ padding: '2px 8px' }}>Quality Points: {data.stats.cumulative.qualityPoints}</td>
-                        <td style={{ padding: '2px 8px' }}><strong>Cumulative GPA: {data.stats.cumulative.gpa}</strong></td>
-                    </tr>
-                     <tr>
-                        <td style={{ padding: '2px 8px' }}><strong>Academic Standing:</strong></td>
-                        <td colSpan="5" style={{ padding: '2px 8px' }}>Good Standing</td>
-                    </tr>
+                    <tbody>
+                        <tr>
+                            <td style={{ padding: '2px 8px' }}><strong>Cumulative Totals:</strong></td>
+                            <td style={{ padding: '2px 8px' }}>Attempted: {data.stats.cumulative.attempted}</td>
+                            <td style={{ padding: '2px 8px' }}>Earned: {data.stats.cumulative.earned}</td>
+                            <td style={{ padding: '2px 8px' }}>GPA Hours: {data.stats.cumulative.attempted}</td>
+                            <td style={{ padding: '2px 8px' }}>Quality Points: {data.stats.cumulative.qualityPoints}</td>
+                            <td style={{ padding: '2px 8px' }}><strong>Cumulative GPA: {data.stats.cumulative.gpa}</strong></td>
+                        </tr>
+                        <tr>
+                            <td style={{ padding: '2px 8px' }}><strong>Academic Standing:</strong></td>
+                            <td colSpan="5" style={{ padding: '2px 8px' }}>Good Standing</td>
+                        </tr>
                     </tbody>
                 </table>
                 )}
