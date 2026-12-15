@@ -61,7 +61,7 @@ const EnrollmentCertificateTemplate = forwardRef(({ data }, ref) => {
             </p>
             
             <p>
-                <strong>Anticipated Graduation Date:</strong> May 2028<br/>
+                <strong>Anticipated Graduation Date:</strong> {data.graduationDate}<br/>
                 <strong>Academic Standing:</strong> Good Standing
             </p>
             
