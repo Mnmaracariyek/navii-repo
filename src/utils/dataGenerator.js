@@ -19,8 +19,9 @@ const getAcademicTerm = (date = new Date()) => {
 
 const shiftTerm = (termInfo, delta) => {
   const { season, year } = termInfo;
+
   if (season === 'Fall') {
-    if (delta === -1) return { season: 'Spring', year: year - 1 };
+    if (delta === -1) return { season: 'Spring', year };
     if (delta === -2) return { season: 'Fall', year: year - 1 };
     if (delta === 1) return { season: 'Spring', year: year + 1 };
   } else if (season === 'Spring') {
@@ -32,6 +33,7 @@ const shiftTerm = (termInfo, delta) => {
     if (delta === -2) return { season: 'Fall', year: year - 1 };
     if (delta === 1) return { season: 'Fall', year };
   }
+
   return termInfo;
 };
 
