@@ -1,15 +1,21 @@
+// language: JSX, file: src/components/ScheduleTemplate.jsx
 import React, { forwardRef } from 'react';
 
 const ScheduleTemplate = forwardRef(({ data }, ref) => {
+  const courses = data.scheduleCourses || (data.courses && data.courses.current) || [];
+  const totalCredits = data.scheduleCredits
+    ? data.scheduleCredits
+    : courses.reduce((acc, c) => acc + parseFloat(c.hours || '0'), 0).toFixed(2);
+
   return (
-    <div ref={ref} style={{ 
-        fontFamily: "Arial, sans-serif", 
-        lineHeight: 1.5, 
-        padding: '40px', 
+    <div ref={ref} style={{
+        fontFamily: 'Arial, sans-serif',
+        lineHeight: 1.5,
+        padding: '40px',
         color: '#333',
         backgroundColor: 'white',
         width: '800px',
-        minHeight: '1000px', // Fixed height to match Transcript
+        minHeight: '1000px',
         boxSizing: 'border-box'
     }}>
         <div style={{ textAlign: 'center', marginBottom: '20px' }}>
@@ -36,24 +42,24 @@ const ScheduleTemplate = forwardRef(({ data }, ref) => {
                 </tr>
             </thead>
             <tbody>
-                {data.courses && data.courses.current ? data.courses.current.map((course, idx) => (
+                {courses.length > 0 ? courses.map((course, idx) => (
                     <tr key={idx}>
                         <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.code}</td>
                         <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.name}</td>
                         <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.hours}</td>
-                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>Mon, Wed, Fri</td>
-                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>10:00 AM - 10:50 AM</td>
-                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>DERR 238</td>
-                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>Williams, D.</td>
+                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.days}</td>
+                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.time}</td>
+                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.location}</td>
+                        <td style={{ border: '1px solid #ddd', padding: '10px' }}>{course.instructor}</td>
                     </tr>
                 )) : (
                     <tr><td colSpan="7" style={{ border: '1px solid #ddd', padding: '10px' }}>No schedule data</td></tr>
                 )}
             </tbody>
         </table>
-        
+
         <div style={{ textAlign: 'right', fontWeight: 'bold', marginTop: '10px' }}>
-            Total Registered Credits: {data.stats && data.stats.current ? data.stats.current.attempted.toFixed(2) : '0.00'}
+            Total Registered Credits: {totalCredits}
         </div>
 
         <div style={{ textAlign: 'center', marginTop: '30px', fontSize: '12px', color: '#777' }}>
