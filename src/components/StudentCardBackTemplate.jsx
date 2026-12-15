@@ -1,5 +1,69 @@
 import React, { forwardRef } from 'react';
 
+const getSealInitials = (name = '') =>
+  name
+    .replace(/[^A-Za-z ]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+
+const UniversitySeal = ({ name = '' }) => {
+  const initials = getSealInitials(name) || 'U';
+
+  return (
+    <svg
+      width="120"
+      height="120"
+      viewBox="0 0 120 120"
+      role="img"
+      aria-label={`${name} seal`}
+    >
+      <circle
+        cx="60"
+        cy="60"
+        r="56"
+        fill="none"
+        stroke="#4a5568"
+        strokeWidth="3"
+      />
+      <circle
+        cx="60"
+        cy="60"
+        r="48"
+        fill="none"
+        stroke="#4a5568"
+        strokeWidth="1.5"
+      />
+      <text
+        x="60"
+        y="65"
+        textAnchor="middle"
+        fill="#4a5568"
+        fontSize="24"
+        fontWeight="700"
+        fontFamily="Arial, sans-serif"
+      >
+        {initials}
+      </text>
+      <text
+        x="60"
+        y="88"
+        textAnchor="middle"
+        fill="#4a5568"
+        fontSize="8"
+        fontFamily="Arial, sans-serif"
+        textLength="92"
+        lengthAdjust="spacingAndGlyphs"
+      >
+        {name.toUpperCase()}
+      </text>
+    </svg>
+  );
+};
+
 const StudentCardBackTemplate = forwardRef(({ data }, ref) => {
   return (
     <div 
@@ -78,14 +142,7 @@ const StudentCardBackTemplate = forwardRef(({ data }, ref) => {
             </div>
           </div>
           <div style={{ width: '120px', height: '120px' }}>
-            {data.universityLogo ? (
-              <img src={data.universityLogo} alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
-            ) : (
-              <svg width="120" height="120" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" fill="#4a5568"/>
-                <text x="50" y="55" textAnchor="middle" fill="white" fontSize="14">LOGO</text>
-              </svg>
-            )}
+            <UniversitySeal name={data.universityName || 'University'} />
           </div>
         </div>
       </div>
